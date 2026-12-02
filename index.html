@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Chat</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 24px auto;
+      padding: 0 16px;
+      background: #f4f6f9;
+    }
+    .card {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      margin-bottom: 16px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 6px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+    }
+    button {
+      background: #1a73e8;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    #messages {
+      height: 300px;
+      overflow-y: auto;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 10px;
+      background: #fafafa;
+      margin-bottom: 10px;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+    }
+    .row input {
+      flex: 1;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h2>Private Chat</h2>
+
+  <!-- Auth Section -->
+  <div id="auth-box" class="card">
+    <h3>Sign In or Sign Up</h3>
+    <input id="email" type="email" placeholder="Email" />
+    <input id="password" type="password" placeholder="Password (min 6 chars)" />
+    <button id="signup-btn">Sign Up</button>
+    <button id="login-btn">Log In</button>
+    <p id="auth-status"></p>
+  </div>
+
+  <!-- Chat Section -->
+  <div id="chat-box" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong id="user-label"></strong>
+      <button id="logout-btn">Log Out</button>
+    </div>
+    <input id="room-id" type="text" value="private-room-1" placeholder="Private Room Code" />
+    <div id="messages"></div>
+    <div class="row">
+      <input id="msg-input" type="text" placeholder="Type a message..." />
+      <button id="send-btn">Send</button>
+    </div>
+  </div>
+
+  <script type="module">
+    // We will connect Firebase in the next step
+    console.log("Chat UI ready");
+  </script>
+</body>
+</html>
