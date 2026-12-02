@@ -1,614 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shield Text - Chat with Heart</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Chat</title>
   <style>
-    :root {
-      --bg-color: #000000;
-      --card-bg: #121212;
-      --surface-color: #1c1c1e;
-      --primary-btn: #e6ecf8;
-      --primary-text: #000000;
-      --text-main: #ffffff;
-      --text-secondary: #8E8E93;
-      --accent-blue: #0A84FF;
-      --border-color: #2c2c2e;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
     body {
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      overflow: hidden;
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 24px auto;
+      padding: 0 16px;
+      background: #f4f6f9;
     }
-
-    #app-container {
-      width: 100%;
-      max-width: 500px;
-      height: 100vh;
-      max-height: 900px;
-      position: relative;
-      background-color: var(--bg-color);
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 0 20px rgba(0,0,0,0.8);
-      border-left: 1px solid var(--border-color);
-      border-right: 1px solid var(--border-color);
-    }
-
-    .view {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      background-color: var(--bg-color);
-      transition: transform 0.3s ease-in-out;
-      z-index: 1;
-    }
-
-    .view.hidden {
-      display: none;
-    }
-
-    /* Welcome View */
-    #view-welcome {
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 24px;
-    }
-
-    .brand-icon {
-      width: 80px;
-      height: 80px;
-      background: linear-gradient(135deg, #FF2D55, #5856D6);
-      border-radius: 24px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin-bottom: 24px;
-      box-shadow: 0 10px 25px rgba(255,45,85,0.3);
-    }
-
-    .brand-icon::after {
-      content: '❤️';
-      font-size: 40px;
-    }
-
-    h1 {
-      font-size: 32px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .welcome-sub {
-      color: var(--text-secondary);
-      margin-bottom: 40px;
-      font-size: 16px;
-    }
-
-    .btn-primary, .btn-secondary {
-      width: 100%;
+    .card {
+      background: #ffffff;
       padding: 16px;
-      border-radius: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      margin-bottom: 16px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 6px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+    }
+    button {
+      background: #1a73e8;
+      color: #fff;
       border: none;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-bottom: 12px;
-      transition: opacity 0.2s;
-    }
-
-    .btn-primary {
-      background-color: var(--primary-btn);
-      color: var(--primary-text);
-    }
-
-    .btn-secondary {
-      background-color: var(--surface-color);
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
-    }
-
-    .welcome-footer {
-      position: absolute;
-      bottom: 24px;
-      color: var(--text-secondary);
-      font-size: 14px;
-    }
-
-    /* Onboarding View */
-    #view-onboarding {
-      padding: 24px;
-      justify-content: flex-start;
-    }
-
-    .header-nav {
-      display: flex;
-      align-items: center;
-      margin-bottom: 32px;
-    }
-
-    .back-btn {
-      background: none;
-      border: none;
-      color: var(--text-main);
-      font-size: 24px;
-      cursor: pointer;
-      margin-right: 16px;
-    }
-
-    h2 {
-      font-size: 24px;
-    }
-
-    .form-group {
-      margin-bottom: 24px;
-    }
-
-    .form-label {
-      display: block;
-      color: var(--text-secondary);
-      margin-bottom: 8px;
-      font-size: 14px;
-    }
-
-    input[type="text"], input[type="password"] {
-      width: 100%;
-      padding: 16px;
-      background-color: var(--surface-color);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      color: var(--text-main);
-      font-size: 16px;
-      outline: none;
-    }
-
-    input[type="text"]:focus, input[type="password"]:focus {
-      border-color: var(--accent-blue);
-    }
-
-    .gender-select {
-      display: flex;
-      gap: 12px;
-    }
-
-    .gender-btn {
-      flex: 1;
-      padding: 14px;
-      background-color: var(--surface-color);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      color: var(--text-secondary);
-      font-weight: 600;
       cursor: pointer;
     }
-
-    .gender-btn.active {
-      border-color: var(--text-main);
-      color: var(--text-main);
-    }
-
-    .location-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px;
-      background-color: var(--surface-color);
-      border-radius: 12px;
-      border: 1px solid var(--border-color);
-    }
-
-    .error-toast {
-      background-color: rgba(255, 59, 48, 0.2);
-      border: 1px solid #FF3B30;
-      color: #FF3B30;
-      padding: 12px;
+    #messages {
+      height: 300px;
+      overflow-y: auto;
+      border: 1px solid #e0e0e0;
       border-radius: 8px;
-      margin-bottom: 16px;
-      display: none;
+      padding: 10px;
+      background: #fafafa;
+      margin-bottom: 10px;
     }
-
-    /* Lobby View */
-    #view-lobby {
-      padding: 0;
-    }
-
-    .lobby-header {
-      padding: 16px 24px;
-      background-color: var(--bg-color);
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .search-bar {
-      position: relative;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 12px 16px 12px 40px;
-      background-color: var(--surface-color);
-      border: none;
-      border-radius: 20px;
-      color: var(--text-main);
-      font-size: 14px;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-secondary);
-    }
-
-    .tabs {
-      display: flex;
-      gap: 16px;
-      margin-top: 16px;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .tab-btn {
-      background: none;
-      border: none;
-      color: var(--text-secondary);
-      padding-bottom: 8px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      color: var(--text-main);
-      border-bottom: 2px solid var(--text-main);
-    }
-
-    .user-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px 24px;
-    }
-
-    .user-item {
-      display: flex;
-      align-items: center;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--surface-color);
-      cursor: pointer;
-    }
-
-    .avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background-color: var(--surface-color);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 20px;
-      margin-right: 16px;
-      position: relative;
-    }
-
-    .status-dot {
-      width: 12px;
-      height: 12px;
-      background-color: #34C759;
-      border-radius: 50%;
-      position: absolute;
-      bottom: 0;
-      right: 0;
-      border: 2px solid var(--bg-color);
-    }
-
-    .user-info {
-      flex: 1;
-    }
-
-    .user-name {
-      font-weight: 600;
-      font-size: 16px;
-      margin-bottom: 4px;
-    }
-
-    .user-meta {
-      color: var(--text-secondary);
-      font-size: 13px;
-    }
-
-    .bottom-nav {
-      display: flex;
-      justify-content: space-around;
-      padding: 16px;
-      background-color: var(--card-bg);
-      border-top: 1px solid var(--border-color);
-    }
-
-    .nav-item {
-      color: var(--text-secondary);
-      font-size: 20px;
-      cursor: pointer;
-    }
-
-    .nav-item.active {
-      color: var(--text-main);
-    }
-
-    /* Chat View */
-    #view-chat {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .chat-header {
-      padding: 12px 16px;
-      background-color: var(--card-bg);
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .chat-user-info {
-      display: flex;
-      align-items: center;
-    }
-
-    .chat-actions {
-      display: flex;
-      gap: 16px;
-    }
-
-    .action-icon {
-      color: var(--text-main);
-      font-size: 20px;
-      cursor: pointer;
-      background: none;
-      border: none;
-    }
-
-    #messages-container {
-      flex: 1;
-      padding: 24px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .empty-chat {
-      text-align: center;
-      margin: auto;
-      color: var(--text-secondary);
-    }
-
-    .empty-chat .wave {
-      font-size: 48px;
-      margin-bottom: 16px;
-      display: block;
-    }
-
-    .quick-replies {
+    .row {
       display: flex;
       gap: 8px;
-      margin-top: 16px;
-      justify-content: center;
     }
-
-    .chip {
-      padding: 8px 16px;
-      background-color: var(--surface-color);
-      border-radius: 20px;
-      font-size: 14px;
-      cursor: pointer;
-      border: 1px solid var(--border-color);
-    }
-
-    .message {
-      max-width: 75%;
-      padding: 12px 16px;
-      border-radius: 18px;
-      margin-bottom: 8px;
-      font-size: 15px;
-      line-height: 1.4;
-    }
-
-    .message.sent {
-      align-self: flex-end;
-      background-color: var(--accent-blue);
-      color: white;
-      border-bottom-right-radius: 4px;
-    }
-
-    .message.received {
-      align-self: flex-start;
-      background-color: var(--surface-color);
-      color: var(--text-main);
-      border-bottom-left-radius: 4px;
-    }
-
-    .chat-input-area {
-      padding: 16px;
-      background-color: var(--card-bg);
-      border-top: 1px solid var(--border-color);
-      display: flex;
-      gap: 12px;
-    }
-
-    .chat-input {
+    .row input {
       flex: 1;
-      padding: 12px 16px;
-      background-color: var(--surface-color);
-      border: 1px solid var(--border-color);
-      border-radius: 24px;
-      color: var(--text-main);
-      outline: none;
     }
-
-    .send-btn {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background-color: var(--accent-blue);
-      border: none;
-      color: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
+    .hidden {
+      display: none;
     }
   </style>
 </head>
 <body>
+  <h2>Private Chat</h2>
 
-  <div id="app-container">
-    
-    <!-- Welcome View -->
-    <div id="view-welcome" class="view">
-      <div class="brand-icon"></div>
-      <h1>Welcome to Shield Text</h1>
-      <p class="welcome-sub">Pick a name. Meet someone new.</p>
-      
-      <button class="btn-primary" onclick="navigateTo('view-onboarding')">Get started</button>
-      <button class="btn-secondary" onclick="navigateTo('view-onboarding')">I have an account</button>
-      
-      <div class="welcome-footer">Be kind. Be real.</div>
+  <!-- Auth Section -->
+  <div id="auth-box" class="card">
+    <h3>Anonymous Sign In</h3>
+    <button id="login-btn">Continue Anonymously</button>
+    <p id="auth-status"></p>
+  </div>
+
+  <!-- Chat Section -->
+  <div id="chat-box" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong id="user-label"></strong>
+      <button id="logout-btn">Log Out</button>
     </div>
-
-    <!-- Onboarding View -->
-    <div id="view-onboarding" class="view hidden">
-      <div class="header-nav">
-        <button class="back-btn" onclick="navigateTo('view-welcome')">←</button>
-        <h2>Who are you?</h2>
-      </div>
-
-      <div id="onboard-error" class="error-toast"></div>
-
-      <div class="form-group">
-        <label class="form-label">This is how others will see you.</label>
-        <input type="text" id="input-name" placeholder="Name" maxlength="15">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Gender</label>
-        <div class="gender-select">
-          <button class="gender-btn active" onclick="setGender(this, 'Male')">Male</button>
-          <button class="gender-btn" onclick="setGender(this, 'Female')">Female</button>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Location</label>
-        <div class="location-card">
-          <span id="location-display">Detecting location...</span>
-          <span>📍</span>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <input type="password" id="input-pass" placeholder="Password (optional)">
-        <label class="form-label" style="margin-top:8px;">Add a password if you want to sign in from other devices.</label>
-      </div>
-
-      <button class="btn-primary" style="margin-top: auto;" onclick="completeOnboarding()">Continue</button>
+    <input id="room-id" type="text" value="private-room-1" placeholder="Private Room Code" />
+    <div id="messages"></div>
+    <div class="row">
+      <input id="msg-input" type="text" placeholder="Type a message..." />
+      <button id="send-btn">Send</button>
     </div>
-
-    <!-- Lobby View -->
-    <div id="view-lobby" class="view hidden">
-      <div class="lobby-header">
-        <div class="top-bar">
-          <h2 style="font-size: 28px;">Chat with Heart</h2>
-          <div style="font-size: 24px;">🔔</div>
-        </div>
-        
-        <div class="search-bar">
-          <span class="search-icon">🔍</span>
-          <input type="text" class="search-input" placeholder="Search people">
-        </div>
-
-        <div class="tabs">
-          <button class="tab-btn active">All</button>
-          <button class="tab-btn">Groups</button>
-        </div>
-      </div>
-
-      <div class="user-list" id="lobby-user-list">
-        <!-- Populated by Firebase -->
-      </div>
-
-      <div class="bottom-nav">
-        <div class="nav-item active">💬</div>
-        <div class="nav-item">👥</div>
-        <div class="nav-item">❓</div>
-      </div>
-    </div>
-
-    <!-- Chat View -->
-    <div id="view-chat" class="view hidden">
-      <div class="chat-header">
-        <div class="chat-user-info">
-          <button class="back-btn" style="margin-right: 12px; font-size: 20px;" onclick="navigateTo('view-lobby')">←</button>
-          <div class="avatar" id="chat-partner-avatar" style="width: 36px; height: 36px; margin-right: 12px; font-size: 16px;"></div>
-          <div>
-            <div id="chat-partner-name" style="font-weight: 600; font-size: 16px;"></div>
-            <div id="chat-partner-status" style="font-size: 12px; color: var(--text-secondary);">Online now</div>
-          </div>
-        </div>
-        <div class="chat-actions">
-          <button class="action-icon">🎧</button>
-          <button class="action-icon">🎮</button>
-          <button class="action-icon">📞</button>
-          <button class="action-icon" onclick="toggleMenu()">⋮</button>
-        </div>
-      </div>
-
-      <div id="messages-container">
-        <div class="empty-chat" id="empty-state">
-          <span class="wave">👋</span>
-          <div style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">Say hi to your match</div>
-          <div style="font-size: 14px; margin-bottom: 24px;">Send the first message or tap one below</div>
-          <div class="quick-replies">
-            <span class="chip" onclick="sendQuickReply('Hey 👋')">Hey 👋</span>
-            <span class="chip" onclick="sendQuickReply('What\\'s up?')">What's up?</span>
-            <span class="chip" onclick="sendQuickReply('Hi, how are you?')">Hi, how are you?</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="chat-input-area">
-        <input type="text" class="chat-input" id="msg-input" placeholder="Message...">
-        <button class="send-btn" onclick="sendMessage()">➤</button>
-      </div>
-    </div>
-
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, updateDoc, collection, onSnapshot, addDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+    import { getAuth, signInAnonymously, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBQ8iVC_9eAvYIbjAZCpRYxeGQTt_ny6U4",
@@ -616,187 +92,86 @@
       projectId: "shield-text",
       storageBucket: "shield-text.firebasestorage.app",
       messagingSenderId: "441633112259",
-      appId: "1:441633112259:web:bb828e9ceba3e7251a2276"
+      appId: "1:441633112259:web:bb828e9ceba3e7251a2276",
     };
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    let currentUser = null;
-    let selectedGender = 'Male';
-    let activeChatPartner = null;
-    let unsubscribeChat = null;
+    const authBox = document.getElementById('auth-box');
+    const chatBox = document.getElementById('chat-box');
+    const authStatus = document.getElementById('auth-status');
+    const userLabel = document.getElementById('user-label');
+    const messagesDiv = document.getElementById('messages');
+    const roomIdInput = document.getElementById('room-id');
+    const msgInput = document.getElementById('msg-input');
 
-    window.navigateTo = function(viewId) {
-      document.querySelectorAll('.view').forEach(view => {
-        view.classList.add('hidden');
+    let unsubscribeMessages = null;
+
+    document.getElementById('login-btn').addEventListener('click', () => {
+      authStatus.innerText = "";
+      signInAnonymously(auth).catch((e) => {
+        authStatus.innerText = e.message;
       });
-      document.getElementById(viewId).classList.remove('hidden');
-      if(viewId === 'view-lobby') {
-        startUserListen();
-      }
-    }
+    });
 
-    window.setGender = function(element, gender) {
-      selectedGender = gender;
-      document.querySelectorAll('.gender-btn').forEach(btn => btn.classList.remove('active'));
-      element.classList.add('active');
-    }
-
-    // Auto-detect location approximation
-    fetch('https://ipapi.co/json/')
-      .then(res => res.json())
-      .then(data => {
-        document.getElementById('location-display').innerText = `${data.city || 'Unknown'}, ${data.country_name || 'India'}`;
-      })
-      .catch(() => {
-        document.getElementById('location-display').innerText = 'Hyderabad, India';
-      });
-
-    window.completeOnboarding = async function() {
-      const nameInput = document.getElementById('input-name').value.trim();
-      const errorToast = document.getElementById('onboard-error');
-      
-      if(nameInput.length < 3) {
-        errorToast.innerText = "Name must be at least 3 characters";
-        errorToast.style.display = 'block';
-        return;
-      }
-      errorToast.style.display = 'none';
-
-      try {
-        const userCredential = await signInAnonymously(auth);
-        currentUser = userCredential.user;
-        
-        await setDoc(doc(db, "users", currentUser.uid), {
-          name: nameInput,
-          gender: selectedGender,
-          location: document.getElementById('location-display').innerText,
-          isOnline: true,
-          lastSeen: serverTimestamp(),
-          avatarColor: '#' + Math.floor(Math.random()*16777215).toString(16)
-        });
-
-        navigateTo('view-lobby');
-      } catch (e) {
-        errorToast.innerText = e.message;
-        errorToast.style.display = 'block';
-      }
-    }
-
-    function startUserListen() {
-      const q = query(collection(db, "users"));
-      onSnapshot(q, (snapshot) => {
-        const list = document.getElementById('lobby-user-list');
-        list.innerHTML = '';
-        snapshot.forEach((docSnap) => {
-          const u = docSnap.data();
-          if(docSnap.id === currentUser?.uid) return;
-
-          const userDiv = document.createElement('div');
-          userDiv.className = 'user-item';
-          userDiv.onclick = () => openChat(docSnap.id, u);
-          
-          const initial = u.name ? u.name[0].toUpperCase() : 'G';
-          userDiv.innerHTML = `
-            <div class="avatar" style="background-color: ${u.avatarColor || '#5856D6'}">
-              ${initial}
-              <div class="status-dot" style="background-color: ${u.isOnline ? '#34C759' : '#8E8E93'}"></div>
-            </div>
-            <div class="user-info">
-              <div class="user-name">${u.name}</div>
-              <div class="user-meta">${u.location || 'Online'}</div>
-            </div>
-          `;
-          list.appendChild(userDiv);
-        });
-      });
-    }
-
-    window.openChat = function(partnerId, partnerData) {
-      activeChatPartner = { id: partnerId, ...partnerData };
-      document.getElementById('chat-partner-name').innerText = activeChatPartner.name;
-      document.getElementById('chat-partner-avatar').innerText = activeChatPartner.name[0].toUpperCase();
-      document.getElementById('chat-partner-avatar').style.backgroundColor = activeChatPartner.avatarColor;
-      
-      const messagesContainer = document.getElementById('messages-container');
-      messagesContainer.innerHTML = `
-        <div class="empty-chat" id="empty-state">
-          <span class="wave">👋</span>
-          <div style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">Say hi to your match</div>
-          <div style="font-size: 14px; margin-bottom: 24px;">Send the first message or tap one below</div>
-          <div class="quick-replies">
-            <span class="chip" onclick="sendQuickReply('Hey 👋')">Hey 👋</span>
-            <span class="chip" onclick="sendQuickReply('What\\'s up?')">What's up?</span>
-            <span class="chip" onclick="sendQuickReply('Hi, how are you?')">Hi, how are you?</span>
-          </div>
-        </div>
-      `;
-
-      navigateTo('view-chat');
-
-      // Setup Realtime Chat Listener
-      const chatId = [currentUser.uid, partnerId].sort().join('_');
-      const chatQuery = query(collection(db, "chats", chatId, "messages"), orderBy("createdAt", "asc"));
-
-      if(unsubscribeChat) unsubscribeChat();
-
-      unsubscribeChat = onSnapshot(chatQuery, (snapshot) => {
-        const emptyState = document.getElementById('empty-state');
-        if(emptyState && !snapshot.empty) {
-          emptyState.remove();
-        }
-
-        snapshot.docChanges().forEach((change) => {
-          if (change.type === "added") {
-            const data = change.doc.data();
-            appendMessageBubble(data.text, data.senderId === currentUser.uid);
-          }
-        });
-      });
-    }
-
-    function appendMessageBubble(text, isSent) {
-      const container = document.getElementById('messages-container');
-      const msgDiv = document.createElement('div');
-      msgDiv.className = `message ${isSent ? 'sent' : 'received'}`;
-      msgDiv.innerText = text;
-      container.appendChild(msgDiv);
-      container.scrollTop = container.scrollHeight;
-    }
-
-    window.sendQuickReply = function(text) {
-      document.getElementById('msg-input').value = text;
-      window.sendMessage();
-    }
-
-    window.sendMessage = async function() {
-      const input = document.getElementById('msg-input');
-      const text = input.value.trim();
-      if(!text || !activeChatPartner || !currentUser) return;
-
-      const chatId = [currentUser.uid, activeChatPartner.id].sort().join('_');
-      input.value = '';
-
-      await addDoc(collection(db, "chats", chatId, "messages"), {
-        text: text,
-        senderId: currentUser.uid,
-        createdAt: serverTimestamp()
-      });
-    }
-
-    window.toggleMenu = function() {
-      alert("Options: Memory Jar, Block User, Clear Chat");
-    }
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      signOut(auth);
+    });
 
     onAuthStateChanged(auth, (user) => {
-      if(user) {
-        currentUser = user;
+      if (user) {
+        authBox.classList.add('hidden');
+        chatBox.classList.remove('hidden');
+        const name = user.email || `Guest-${user.uid.slice(0, 6)}`;
+        userLabel.innerText = `Connected: ${name}`;
+        setupChatListener();
+      } else {
+        authBox.classList.remove('hidden');
+        chatBox.classList.add('hidden');
+        if (unsubscribeMessages) {
+          unsubscribeMessages();
+          unsubscribeMessages = null;
+        }
       }
     });
 
+    function setupChatListener() {
+      if (unsubscribeMessages) unsubscribeMessages();
+      const room = (roomIdInput.value || "private-room-1").trim() || "private-room-1";
+      const q = query(collection(db, "rooms", room, "messages"), orderBy("createdAt", "asc"));
+
+      unsubscribeMessages = onSnapshot(q, (snapshot) => {
+        messagesDiv.innerHTML = "";
+        snapshot.forEach((doc) => {
+          const data = doc.data();
+          const p = document.createElement("p");
+          const sender = data.sender || "Anonymous";
+          const text = data.text || "";
+          p.innerHTML = `<strong>${sender}:</strong> ${text}`;
+          messagesDiv.appendChild(p);
+        });
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+      });
+    }
+
+    roomIdInput.addEventListener('change', setupChatListener);
+
+    document.getElementById('send-btn').addEventListener('click', async () => {
+      const text = msgInput.value.trim();
+      const room = (roomIdInput.value || "private-room-1").trim() || "private-room-1";
+      if (!text || !auth.currentUser) return;
+
+      const sender = auth.currentUser.email || `Guest-${auth.currentUser.uid.slice(0, 6)}`;
+      await addDoc(collection(db, "rooms", room, "messages"), {
+        text,
+        sender,
+        uid: auth.currentUser.uid,
+        createdAt: serverTimestamp(),
+      });
+      msgInput.value = "";
+    });
   </script>
 </body>
 </html>
-
